@@ -1,0 +1,1 @@
+BASE_SCREEN_SIZE: tuple[int, int] = (800, 800)
