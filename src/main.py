@@ -4,9 +4,11 @@ import display
 import event
 
 class Program:
+    '''Главный класс программы'''
     
     @staticmethod
     def main() -> None:
+        '''Запуск программы'''
         print("Program started.")
         
         pygame.init()
@@ -18,6 +20,8 @@ class Program:
         
     @staticmethod    
     def stop() -> None:
+        '''Полная остановка программы'''
+        
         print("Program ended.")
         pygame.quit()
         sys.exit()
