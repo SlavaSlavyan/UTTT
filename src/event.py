@@ -1,5 +1,5 @@
 import pygame
-import main
+import src.program as program
 
 class Event:
     
@@ -8,4 +8,4 @@ class Event:
         for event in pygame.event.get():
             
             if event.type == pygame.QUIT:
-                main.Program.stop()
+                program.Program.stop()
