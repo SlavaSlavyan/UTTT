@@ -4,7 +4,7 @@ import src.program as program
 class Event:
     
     @staticmethod
-    def main():
+    def main() -> None:
         for event in pygame.event.get():
             
             if event.type == pygame.QUIT:

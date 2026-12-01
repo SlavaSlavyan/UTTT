@@ -2,6 +2,7 @@ import pygame
 import sys
 import src.display as display
 import src.event as event
+import util.sceneManager as sceneManager
 from typing import Final
 
 class Program:
@@ -14,13 +15,13 @@ class Program:
         '''Запуск программы'''
         
         pygame.init()
+        sceneManager.SceneManager.load_scene("BaseScene")
         
         while True:
             
             event.Event.main()
             display.Display.main()
             Program.Clock.tick(display.Display.MaxFPS)
-            display.Display.calculate_speed()
         
     @staticmethod    
     def stop() -> None:

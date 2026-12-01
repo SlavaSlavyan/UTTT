@@ -1,6 +1,7 @@
 import pygame
 import src.constants as constants
 import src.program as program
+import util.sceneManager as SceneManager
 
 class _DisplayMeta(type):
     
@@ -13,7 +14,7 @@ class _DisplayMeta(type):
         return cls._screen
     
     @Screen.setter
-    def Screen(cls, value: int): # тут надо будет допилить
+    def Screen(cls, value: int) -> None: # тут надо будет допилить
         
         if value == pygame.RESIZABLE:
             cls._screen = pygame.display.set_mode(constants.BASE_SCREEN_SIZE, value)
@@ -26,11 +27,11 @@ class _DisplayMeta(type):
         return cls._speed
     
     @Speed.setter
-    def Speed(cls):
+    def Speed(cls) -> None:
         raise AssertionError("Значение `Display.Speed` нельзя изменять")
     
     @classmethod
-    def calculate_speed(cls):
+    def calculate_speed(cls) -> None:
         
         fps: float = program.Program.Clock.get_fps()
         
@@ -46,14 +47,11 @@ class Display(metaclass = _DisplayMeta):
     MaxFPS = constants.BASE_FRAME_RATE
     
     @staticmethod
-    def main():
+    def main() -> None:
         '''Отображение отдельного кадра'''
         
-        # проверочное заполнение экрана
-        Display.Screen.fill((0, 0, 255)) 
-        Display.Screen.blit(pygame.font.SysFont(None, 12).render(str(round(Display.Speed, 2)), True, (255, 255, 255)), (0, 0))
-        Display.Screen.blit(pygame.font.SysFont(None, 12).render(str(round(program.Program.Clock.get_fps(), 2)), True, (255, 255, 255)), (0, 10))
-        
+        Display.calculate_speed()
+        SceneManager.SceneManager.LoadedScene.display()
         pygame.display.flip()
 
 Display.Screen = pygame.RESIZABLE
