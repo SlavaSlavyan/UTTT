@@ -30,5 +30,3 @@ class _SceneManagerMeta(type):
 
 class SceneManager(metaclass = _SceneManagerMeta):
     pass
-    
-SceneManager.load_scene("BaseScene")

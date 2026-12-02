@@ -1,42 +1,38 @@
 import pygame
+import math
 import src.display as display
-
-CELL_SIZE = 50
-CELL_WIDTH = 1
-
-PALLETE: list[tuple[int, int, int]] = [
-    (249, 10, 252)
-]
 
 class Display: # не работает :(
     
     @staticmethod
-    def main():
+    def main() -> None:
         
-        offset: float = Display.offset
+        offset: int = min(display.Display.Screen.get_size()) // 4
+        coordinate: list[float] = list(Display.asset.get_rect(center = display.Display.Screen.get_rect().center))
         
-        while offset < display.Display.Screen.get_width():
-            display.Display.Screen.blit(Display.assets[0], (offset,0))
-            offset += CELL_SIZE
+        coordinate[0] += math.sin(Display.offset) * offset
+        coordinate[1] += math.cos(Display.offset) * offset
+        
+        display.Display.Screen.blit(Display.asset, coordinate)
+        
+        Display.offset += 0.1 * display.Display.Speed
     
     @staticmethod
-    def resize():
-        
-        Display.assets.clear()
-        
-        Display.assets[0] = pygame.Surface((CELL_WIDTH, display.Display.Screen.get_height()), pygame.SRCALPHA)
-        Display.assets[0].fill(PALLETE[0])
-        
+    def resize() -> None:
+        Display.asset = Display.create_circle()
     
     @staticmethod
-    def get_assets_list() -> list[pygame.Surface]:
+    def create_circle() -> pygame.Surface:
         
-        assets: list[pygame.Surface] = []
+        size: int = min(display.Display.Screen.get_size()) // 2
+        surface: pygame.Surface = pygame.Surface((size, size), pygame.SRCALPHA)
         
-        for _ in range(1):
-            assets.append(pygame.Surface((0,0)))
-            
-        return assets
-    
-    assets: list[pygame.Surface] = get_assets_list()
+        pygame.draw.circle(surface,
+                           (255, 255, 255),
+                           surface.get_rect().center,
+                           size // 2)
+        
+        return surface
+        
+    asset: pygame.Surface
     offset: float = 0
