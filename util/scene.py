@@ -1,13 +1,18 @@
 from abc import ABC, abstractmethod
+import src.display as display
 
 class Scene(ABC):
     '''Пример сцены'''
     
     @abstractmethod
     def __init__(self) -> None:
-        pass
+        self.STATIC_BG_COLOR: tuple[int, int, int] = (0, 0, 255)
     
     @abstractmethod
     def display(self) -> None:
         '''Визуальный вывод сцены'''
-        pass
+        display.Display.Screen.fill(self.STATIC_BG_COLOR)
+        
+    @abstractmethod
+    def resize(self) -> None:
+        '''Изменение размера окна'''
