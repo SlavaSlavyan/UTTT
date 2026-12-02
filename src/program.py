@@ -15,7 +15,7 @@ class Program:
         '''Запуск программы'''
         
         pygame.init()
-        sceneManager.SceneManager.load_scene("BaseScene")
+        sceneManager.SceneManager.load_scene("TestScene")
         
         while True:
             

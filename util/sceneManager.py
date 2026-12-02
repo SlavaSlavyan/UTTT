@@ -1,8 +1,8 @@
 from util.scene import Scene
-import scenes.BaseScene.main as BaseScene
+import scenes.TestScene.main as TestScene
 
 REGISTERED_SCENES: dict[str, type[Scene]] = {
-    "BaseScene": BaseScene.BaseScene
+    "TestScene": TestScene.TestScene
 }
     
 class _SceneManagerMeta(type):
