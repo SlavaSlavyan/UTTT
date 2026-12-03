@@ -9,10 +9,13 @@ class Program:
     '''Главный класс программы'''
     
     Clock: Final[pygame.time.Clock] = pygame.time.Clock()
+    debug_mode: bool = True
     
     @staticmethod
     def start() -> None:
         '''Запуск программы'''
+        
+        print("Программа запущенна")
         
         pygame.init()
         sceneManager.SceneManager.load_scene("TestScene")

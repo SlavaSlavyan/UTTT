@@ -3,3 +3,10 @@ BASE_FRAME_RATE: int = 60
 BOLD_FONT_PATH: str = "font\\bold.ttf"
 DEBUG_FONT_PATH: str = "font\\debug.otf"
 REGULAR_FONT_PATH: str = "font\\regular.ttf"
+DEBUG_TEXT_POS: tuple[int, int] = (0, 0)
+
+BASE_PALETTE: dict[str, dict[str, tuple[int, int, int]]] = {
+    "GLOBAL": {
+        "debug_text": (255, 255, 255)
+    }
+}

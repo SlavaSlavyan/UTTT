@@ -2,6 +2,7 @@ import pygame
 import src.constants as constants
 import src.program as program
 import util.sceneManager as SceneManager
+import util.debugManager as debugManager
 
 class _DisplayMeta(type):
     
@@ -52,6 +53,7 @@ class Display(metaclass = _DisplayMeta):
         
         Display.calculate_speed()
         SceneManager.SceneManager.LoadedScene.display()
+        if program.Program.debug_mode: debugManager.DebugManager.display()
         pygame.display.flip()
 
 Display.Screen = pygame.RESIZABLE
