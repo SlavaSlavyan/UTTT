@@ -4,12 +4,10 @@ import src.display as display
 class Scene(ABC):
     '''Пример сцены'''
     
-    @abstractmethod
     def __init__(self) -> None:
         self.STATIC_BG_COLOR: tuple[int, int, int] = (0, 0, 255)
         self.INFO: str = "Scene"
         
-    @abstractmethod
     def __str__(self) -> str:
         return self.INFO
     

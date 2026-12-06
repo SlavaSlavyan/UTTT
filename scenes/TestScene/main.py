@@ -8,9 +8,6 @@ class TestScene(Scene):
         self.STATIC_BG_COLOR = (0, 0, 0)
         self.INFO = "Test Scene. Just testing output :P"
     
-    def __str__(self) -> str:
-        return super().__str__()
-    
     def display(self) -> None:
         
         super().display()

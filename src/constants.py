@@ -1,3 +1,4 @@
+PROGRAM_VERSION: tuple[str, int, int, int] = ("DEV", 3, 0, 0)
 BASE_SCREEN_SIZE: tuple[int, int] = (800, 800)
 BASE_FRAME_RATE: int = 60
 BOLD_FONT_PATH: str = "font\\bold.ttf"
