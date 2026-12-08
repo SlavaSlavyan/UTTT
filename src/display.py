@@ -6,8 +6,9 @@ import util.debugManager as debugManager
 
 class _DisplayMeta(type):
     
-    _screen: pygame.Surface
+    _screen: pygame.Surface = pygame.Surface((0,0))
     _speed: float = 0.0
+    _zoom: float = 1.0
     
     @property
     def Screen(cls) -> pygame.Surface:
@@ -31,6 +32,15 @@ class _DisplayMeta(type):
     def Speed(cls) -> None:
         raise AssertionError("Значение `Display.Speed` нельзя изменять")
     
+    @property
+    def Zoom(cls) -> float:
+        '''Множитель приближения, в зависимости от значения размера экрана'''
+        return cls._zoom
+    
+    @Zoom.setter
+    def Zoom(cls) -> None:
+        raise AssertionError("Значение `Display.Zoom` нельзя изменять")
+    
     @classmethod
     def calculate_speed(cls) -> None:
         
@@ -40,6 +50,10 @@ class _DisplayMeta(type):
             cls._speed = 0
         else:
             cls._speed = constants.BASE_FRAME_RATE / fps
+    
+    @classmethod        
+    def calculate_zoom(cls, screen: pygame.Surface) -> None:
+        cls._zoom = min(screen.get_size()) / min(constants.BASE_SCREEN_SIZE)
     
 
 class Display(metaclass = _DisplayMeta):
@@ -53,9 +67,13 @@ class Display(metaclass = _DisplayMeta):
         '''Отображение отдельного кадра'''
         
         Display.calculate_speed()
-        
+        Display.calculate_zoom(Display.Screen)
+
         SceneManager.SceneManager.LoadedScene.display()
-        if program.Program.debug_mode: debugManager.DebugManager.display()
+        
+        if program.Program.debug_mode: 
+            debugManager.DebugManager.display()
+            SceneManager.SceneManager.LoadedScene.debug_mode()
         
         pygame.display.flip()
 

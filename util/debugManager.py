@@ -2,16 +2,15 @@ import pygame
 import src.constants as constants
 import src.program as program
 import src.display as display
-import util.sceneManager as sceneManager
 from typing import Final
 from collections.abc import Callable
 
 REGISTERED_VARIABLES: list[tuple[str, Callable[[], object]]] = [
-    ("Loaded Scene", lambda: sceneManager.SceneManager.LoadedScene),
     ("FPS", lambda: round(program.Program.Clock.get_fps())),
     ("Max FPS", lambda: round(display.Display.MaxFPS)),
     ("Animation speed", lambda: round(display.Display.Speed, 2)),
     ("Screen size", lambda: display.Display.Screen.get_size()),
+    ("Zoom", lambda: round(display.Display.Zoom, 2))
 ]
 
 class DebugManager():

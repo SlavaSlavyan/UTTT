@@ -1,9 +1,8 @@
-from util.scene import Scene
-import scenes.TestScene.main as TestScene
 import scenes.Game.main as Game
+import src.display as display
+from util.scene import Scene
 
 REGISTERED_SCENES: dict[str, type[Scene]] = {
-    "TestScene": TestScene.TestScene,
     "Game": Game.Game
 }
     
@@ -26,7 +25,7 @@ class _SceneManagerMeta(type):
         if scene_id not in REGISTERED_SCENES:
             raise KeyError(f"Сцена `{scene_id}` не зарегистрирована или её не существует")
         
-        cls._loadedScene = REGISTERED_SCENES[scene_id]()
+        cls._loadedScene = REGISTERED_SCENES[scene_id](display.Display.Palette[scene_id])
         cls._loadedScene.resize()
         
 
