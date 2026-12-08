@@ -1,5 +1,6 @@
 import pygame
 import src.program as program
+import src.display as display
 import util.sceneManager as sceneManager
 
 class Event:
@@ -12,4 +13,6 @@ class Event:
                 program.Program.stop()
                 
             if event.type == pygame.VIDEORESIZE:
+                display.Display.calculate_zoom(display.Display.Screen)
                 sceneManager.SceneManager.LoadedScene.resize()
+                

@@ -67,7 +67,6 @@ class Display(metaclass = _DisplayMeta):
         '''Отображение отдельного кадра'''
         
         Display.calculate_speed()
-        Display.calculate_zoom(Display.Screen)
 
         SceneManager.SceneManager.LoadedScene.display()
         
