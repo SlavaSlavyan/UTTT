@@ -46,14 +46,17 @@ class Display(metaclass = _DisplayMeta):
     '''Класс отображения'''
     
     MaxFPS = constants.BASE_FRAME_RATE
+    Palette = constants.BASE_PALETTE
     
     @staticmethod
     def main() -> None:
         '''Отображение отдельного кадра'''
         
         Display.calculate_speed()
+        
         SceneManager.SceneManager.LoadedScene.display()
         if program.Program.debug_mode: debugManager.DebugManager.display()
+        
         pygame.display.flip()
 
 Display.Screen = pygame.RESIZABLE

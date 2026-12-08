@@ -2,7 +2,7 @@ import pygame
 import math
 import src.display as display
 
-class Display: # не работает :(
+class Display:
     
     @staticmethod
     def main() -> None:

@@ -18,4 +18,5 @@ class TestScene(Scene):
         super().resize()
         display.Display.resize()
         
-    
+    def debug_mode(self) -> None:
+        return super().debug_mode()

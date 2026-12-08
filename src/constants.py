@@ -9,5 +9,10 @@ DEBUG_TEXT_POS: tuple[int, int] = (0, 0)
 BASE_PALETTE: dict[str, dict[str, tuple[int, int, int]]] = {
     "GLOBAL": {
         "debug_text": (255, 255, 255)
+    },
+    "Game": {
+        "back_ground": (25, 26, 27),
+        "back_panel": (18, 19, 20),
+        "main_line": (204, 204, 204),
     }
 }

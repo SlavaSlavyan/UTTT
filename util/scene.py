@@ -19,3 +19,7 @@ class Scene(ABC):
     @abstractmethod
     def resize(self) -> None:
         '''Изменение размера окна'''
+        
+    @abstractmethod
+    def debug_mode(self) -> None:
+        '''Вывод информации для debug режима'''
