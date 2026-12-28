@@ -16,5 +16,6 @@ class Event:
             
             if event.type == pygame.WINDOWRESIZED:
                 Services.Display.UpdateScreenSize()
+                Util.SceneHandler.GetScene().Resize()
 
         Util.SceneHandler.GetScene().Logic()

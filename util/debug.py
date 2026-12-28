@@ -7,7 +7,8 @@ DEBUG_TEXT_POS: tuple[int, int] = (0, 0)
 
 REGISTERED_VALUES: list[tuple[str, Callable[[], object]]] = [
     ("FPS", lambda: round(Services.Display.GetFPS())),
-    ("Screen size", lambda: f"{Services.Display.GetWidth()}x{Services.Display.GetHeight()}")
+    ("Screen size", lambda: f"{Services.Display.GetWidth()}x{Services.Display.GetHeight()}"),
+    ("Zoom", lambda: round(Services.Display.GetZoom(), 2))
 ]
 
 class Debug:

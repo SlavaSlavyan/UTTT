@@ -17,6 +17,8 @@ class Scene(ABC):
             ("Loaded scene", lambda: self.NAME),
             ("Loaded colors", lambda: len(self.PALETTE)),
         ]
+        
+        self.assets: list[pygame.Surface] = []
     
     @abstractmethod
     def Display(self) -> None:
@@ -26,6 +28,7 @@ class Scene(ABC):
     @abstractmethod
     def Resize(self) -> None:
         '''Изменение размера окна'''
+        self.assets.clear()
         
     @abstractmethod
     def Logic(self) -> None:

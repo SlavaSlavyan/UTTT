@@ -1,4 +1,6 @@
+from .assets import Assets
 from util.scene import Scene as SceneTemplate
+from src.services import Services
 
 class Scene(SceneTemplate):
     '''Основной класс игры'''
@@ -9,10 +11,13 @@ class Scene(SceneTemplate):
         self.STATIC_BG_COLOR = self.PALETTE["back_ground"]
         
     def Display(self) -> None:
-        return super().Display()
+        super().Display()
+        
+        Services.Display.GetScreen().blit(self.assets[0], self.assets[0].get_rect(center = Services.Display.GetScreen().get_rect().center))
     
     def Resize(self) -> None:
-        return super().Resize()
+        super().Resize()
+        self.assets.append(Assets.BackPanel(1, self.PALETTE["back_panel"]))
     
     def Logic(self) -> None:
         return super().Logic()
