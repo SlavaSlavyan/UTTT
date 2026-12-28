@@ -1,4 +1,4 @@
-from scene import Scene
+from .scene import Scene
 from src.services import Services
 
 REGISTERED_SCENES: dict[str, type[Scene]] = {
