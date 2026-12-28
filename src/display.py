@@ -1,79 +1,70 @@
 import pygame
-import src.constants as constants
-import src.program as program
-import util.sceneManager as SceneManager
-import util.debugManager as debugManager
+from .constants import *
+from util.services import Services as Util
+from util import Clock
 
-class _DisplayMeta(type):
-    
-    _screen: pygame.Surface = pygame.Surface((0,0))
-    _speed: float = 0.0
-    _zoom: float = 1.0
-    
-    @property
-    def Screen(cls) -> pygame.Surface:
-        '''Основная поверхность программы'''
-        return cls._screen
-    
-    @Screen.setter
-    def Screen(cls, value: int) -> None: # тут надо будет допилить
-        
-        if value == pygame.RESIZABLE:
-            cls._screen = pygame.display.set_mode(constants.BASE_SCREEN_SIZE, value)
-        else:
-            raise AttributeError("Значение `Display.Screen` нельзя изменять (debug)")
-            
-    @property
-    def Speed(cls) -> float:
-        '''Множитель скорости анимации, в зависимости от значения FPS'''
-        return cls._speed
-    
-    @Speed.setter
-    def Speed(cls) -> None:
-        raise AssertionError("Значение `Display.Speed` нельзя изменять")
-    
-    @property
-    def Zoom(cls) -> float:
-        '''Множитель приближения, в зависимости от значения размера экрана'''
-        return cls._zoom
-    
-    @Zoom.setter
-    def Zoom(cls) -> None:
-        raise AssertionError("Значение `Display.Zoom` нельзя изменять")
-    
-    @classmethod
-    def calculate_speed(cls) -> None:
-        
-        fps: float = program.Program.Clock.get_fps()
-        
-        if (fps == 0):
-            cls._speed = 0
-        else:
-            cls._speed = constants.BASE_FRAME_RATE / fps
-    
-    @classmethod        
-    def calculate_zoom(cls, screen: pygame.Surface) -> None:
-        cls._zoom = min(screen.get_size()) / min(constants.BASE_SCREEN_SIZE)
-    
-
-class Display(metaclass = _DisplayMeta):
+class Display:
     '''Класс отображения'''
     
-    MaxFPS = constants.BASE_FRAME_RATE
-    Palette = constants.BASE_PALETTE
-    
     @staticmethod
-    def main() -> None:
-        '''Отображение отдельного кадра'''
+    def Main() -> None:
+        '''Главный тик отображения'''
         
-        Display.calculate_speed()
-
-        SceneManager.SceneManager.LoadedScene.display()
+        Display.__fps = Display.__calculateFPS()
         
-        if program.Program.debug_mode: 
-            debugManager.DebugManager.display()
-            SceneManager.SceneManager.LoadedScene.debug_mode()
+        
+        Display.__screen.fill((0, 0, 255))
+        
+        if Util.Debug.IsWorking():
+            Util.Debug.Display()
         
         pygame.display.flip()
-
-Display.Screen = pygame.RESIZABLE
+        
+    
+    @staticmethod
+    def __setScreen() -> pygame.Surface:
+        '''Получение поверхности основного окна'''
+        return pygame.display.set_mode(BASE_SCREEN_SIZE, pygame.RESIZABLE)
+    
+    
+    @staticmethod
+    def __calculateFPS() -> float:
+        '''Расчёт фпс'''
+        return Clock.get_fps()
+    
+    
+    @staticmethod
+    def UpdateScreenSize() -> None:
+        '''Обновить переменные размера экрана'''
+        Display.__width, Display.__height = Display.__screen.get_size()
+    
+    __screen: pygame.Surface = __setScreen()
+    __width: int = __screen.get_width()
+    __height: int = __screen.get_height()
+    __fps: float = 0.0
+    __maxFPS: int = FRAME_RATE
+    
+    @staticmethod
+    def GetScreen() -> pygame.Surface:
+        '''Окно программы'''
+        return Display.__screen
+    
+    @staticmethod
+    def GetWidth() -> int:
+        '''Ширина окна'''
+        return Display.__width
+    
+    @staticmethod
+    def GetHeight() -> int:
+        '''Высота окна'''
+        return Display.__height
+    
+    @staticmethod
+    def GetFPS() -> float:
+        '''Количество кадров в секунду'''
+        return Display.__fps
+    
+    @staticmethod
+    def GetMaxFPS() -> float:
+        '''Максимальное допустимое количество кадров в секунду'''
+        return Display.__maxFPS

@@ -1,18 +1,17 @@
 import pygame
-import src.program as program
-import src.display as display
-import util.sceneManager as sceneManager
+from .services import Services
 
 class Event:
+    '''Класс работы с событиями'''
     
     @staticmethod
-    def main() -> None:
+    def Main() -> None:
+        '''Главный тик проверки'''
+        
         for event in pygame.event.get():
             
             if event.type == pygame.QUIT:
-                program.Program.stop()
-                
-            if event.type == pygame.VIDEORESIZE:
-                display.Display.calculate_zoom(display.Display.Screen)
-                sceneManager.SceneManager.LoadedScene.resize()
-                
+                Services.Program.Stop()
+            
+            if event.type == pygame.WINDOWRESIZED:
+                Services.Display.UpdateScreenSize()

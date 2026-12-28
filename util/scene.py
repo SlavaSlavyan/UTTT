@@ -1,6 +1,6 @@
 import pygame
-import src.display as display
-import util.debugManager as debugManager
+from src.services import Services
+from .services import Services as Util
 from collections.abc import Callable
 from abc import ABC, abstractmethod
 
@@ -16,14 +16,11 @@ class Scene(ABC):
             ("Scene info", lambda: self.INFO),
             ("Loaded colors", lambda: len(self.PALETTE)),
         ]
-        
-    def __str__(self) -> str:
-        return self.INFO
     
     @abstractmethod
     def display(self) -> None:
         '''Визуальный вывод сцены'''
-        display.Display.Screen.fill(self.STATIC_BG_COLOR)
+        Services.Display.GetScreen().fill(self.STATIC_BG_COLOR)
         
     @abstractmethod
     def resize(self) -> None:
@@ -38,7 +35,7 @@ class Scene(ABC):
         
         for line in self.REGISTERED_VARIABLES:
             
-            assets.append(debugManager.DebugManager.create_line(line))
+            assets.append(Util.Debug.CreateLine(line))
             if assets[-1].get_width() > size[0]:
                 size[0] = assets[-1].get_width()
             
@@ -53,5 +50,5 @@ class Scene(ABC):
                 surface.blit(asset, (surface.get_width() - asset.get_width(), y))
                 y += asset.get_height()
                 
-            display.Display.Screen.blit(surface, (display.Display.Screen.get_width() - surface.get_width(), 0))
+            Services.Display.GetScreen().blit(surface, (Services.Display.GetWidth() - surface.get_height(), 0))
         

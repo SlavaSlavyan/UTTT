@@ -1,33 +1,47 @@
 import pygame
 import sys
-import src.display as display
-import src.event as event
-import util.sceneManager as sceneManager
-from typing import Final
+from .services import Services
+from .constants import *
+from util import Clock
 
 class Program:
     '''Главный класс программы'''
     
-    Clock: Final[pygame.time.Clock] = pygame.time.Clock()
-    debug_mode: bool = True
+    __accumulator: float = 0.0
     
     @staticmethod
-    def start() -> None:
+    def Start() -> None:
         '''Запуск программы'''
         
         print("Программа запущенна")
         
         pygame.init()
-        sceneManager.SceneManager.load_scene("Game")
         
         while True:
+            Program.__main()
             
-            event.Event.main()
-            display.Display.main()
-            Program.Clock.tick(display.Display.MaxFPS)
+    
+    @staticmethod
+    def __main() -> None:
+        '''Тик главного цикла'''
         
-    @staticmethod    
-    def stop() -> None:
-        '''Полная остановка программы'''
+        delta: float = Clock.tick(FRAME_RATE) / 1000.0
+        delta = min(delta, 0.25)
+        
+        Program.__accumulator += delta
+        
+        while Program.__accumulator >= TICK_TIME:
+            Services.Event.Main()
+            Program.__accumulator -= TICK_TIME
+        
+        Services.Display.Main()
+        
+    
+    @staticmethod
+    def Stop() -> None:
+        '''Остановка программы'''
+        
+        print("Программа остановлена")
+        
         pygame.quit()
         sys.exit()
