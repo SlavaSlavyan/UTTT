@@ -12,11 +12,11 @@ class Display:
         
         Display.__fps = Display.__calculateFPS()
         
-        
-        Display.__screen.fill((0, 0, 255))
+        Util.SceneHandler.GetScene().Display()
         
         if Util.Debug.IsWorking():
             Util.Debug.Display()
+            Util.SceneHandler.GetScene().DisplayDebug()
         
         pygame.display.flip()
         

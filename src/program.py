@@ -3,6 +3,7 @@ import sys
 from .services import Services
 from .constants import *
 from util import Clock
+from util.services import Services as Util
 
 class Program:
     '''Главный класс программы'''
@@ -16,6 +17,8 @@ class Program:
         print("Программа запущенна")
         
         pygame.init()
+        
+        Util.SceneHandler.LoadScene("Game")
         
         while True:
             Program.__main()

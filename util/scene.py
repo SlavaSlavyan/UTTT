@@ -8,26 +8,31 @@ class Scene(ABC):
     '''Пример сцены'''
     
     def __init__(self, initPalette: dict[str, tuple[int, int, int]]) -> None:
+        
         self.PALETTE: dict[str, tuple[int, int, int]] = initPalette
         self.STATIC_BG_COLOR: tuple[int, int, int] = (0, 0, 0)
-        self.INFO: str = "Scene info"
+        self.NAME: str = "Scene name"
         
         self.REGISTERED_VARIABLES: list[tuple[str, Callable[[], object]]] = [
-            ("Scene info", lambda: self.INFO),
+            ("Loaded scene", lambda: self.NAME),
             ("Loaded colors", lambda: len(self.PALETTE)),
         ]
     
     @abstractmethod
-    def display(self) -> None:
+    def Display(self) -> None:
         '''Визуальный вывод сцены'''
         Services.Display.GetScreen().fill(self.STATIC_BG_COLOR)
         
     @abstractmethod
-    def resize(self) -> None:
+    def Resize(self) -> None:
         '''Изменение размера окна'''
         
     @abstractmethod
-    def debug_mode(self) -> None:
+    def Logic(self) -> None:
+        '''Логика сцены'''
+        
+    @abstractmethod
+    def DisplayDebug(self) -> None:
         '''Вывод информации для debug режима'''
         
         assets: list[pygame.Surface] = []

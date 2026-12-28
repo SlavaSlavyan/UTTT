@@ -1,8 +1,9 @@
 from .scene import Scene
 from src.services import Services
+from scenes import Game
 
 REGISTERED_SCENES: dict[str, type[Scene]] = {
-    # вот сюда потом добавлять сцены
+    "Game": Game
 }
 
 class SceneHandler:
@@ -16,7 +17,7 @@ class SceneHandler:
             raise KeyError(f"Сцена `{sceneId}` не зарегистрирована или её не существует")
         
         SceneHandler.__sceneBuffer = REGISTERED_SCENES[sceneId](Services.Display.GetPalette()[sceneId])
-        SceneHandler.__sceneBuffer.resize()
+        SceneHandler.__sceneBuffer.Resize()
         
     __sceneBuffer: Scene
     

@@ -1,5 +1,6 @@
 import pygame
 from .services import Services
+from util.services import Services as Util
 
 class Event:
     '''Класс работы с событиями'''
@@ -15,3 +16,5 @@ class Event:
             
             if event.type == pygame.WINDOWRESIZED:
                 Services.Display.UpdateScreenSize()
+
+        Util.SceneHandler.GetScene().Logic()
