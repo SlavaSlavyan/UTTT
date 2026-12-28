@@ -43,6 +43,7 @@ class Display:
     __height: int = __screen.get_height()
     __fps: float = 0.0
     __maxFPS: int = FRAME_RATE
+    __palette: dict[str, dict[str, tuple[int, int, int]]] = BASE_PALETTE
     
     @staticmethod
     def GetScreen() -> pygame.Surface:
@@ -68,3 +69,8 @@ class Display:
     def GetMaxFPS() -> float:
         '''Максимальное допустимое количество кадров в секунду'''
         return Display.__maxFPS
+    
+    @staticmethod
+    def GetPalette() -> dict[str, dict[str, tuple[int, int, int]]]:
+        '''Палитра цветов'''
+        return Display.__palette
