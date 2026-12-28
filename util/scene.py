@@ -55,5 +55,5 @@ class Scene(ABC):
                 surface.blit(asset, (surface.get_width() - asset.get_width(), y))
                 y += asset.get_height()
                 
-            Services.Display.GetScreen().blit(surface, (Services.Display.GetWidth() - surface.get_height(), 0))
+            Services.Display.GetScreen().blit(surface, (Services.Display.GetWidth() - surface.get_width(), 0))
         

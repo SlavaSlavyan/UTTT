@@ -18,4 +18,4 @@ class Scene(SceneTemplate):
         return super().Logic()
     
     def DisplayDebug(self) -> None:
-         return super().DisplayDebug()
+        return super().DisplayDebug()
